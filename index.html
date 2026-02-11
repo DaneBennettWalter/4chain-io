@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4CHAIN — Four Links. Infinite Possibilities.</title>
+<meta name="description" content="4Chain — Multi-chain infrastructure for the next generation of decentralized systems.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛓️</text></svg>">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+  
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --bg: #050508;
+    --surface: #0d0d14;
+    --border: #1a1a2e;
+    --text: #e0e0f0;
+    --dim: #6a6a8a;
+    --chain1: #ff6b6b;
+    --chain2: #ffd93d;
+    --chain3: #6bcb77;
+    --chain4: #4d96ff;
+  }
+  
+  body {
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .grid-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 0;
+  }
+  
+  .container {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2rem;
+    max-width: 700px;
+  }
+  
+  .chains {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  
+  .chain-link {
+    width: 16px;
+    height: 60px;
+    border-radius: 8px;
+    animation: chainPulse 2s ease-in-out infinite;
+  }
+  
+  .chain-link:nth-child(1) { background: var(--chain1); animation-delay: 0s; }
+  .chain-link:nth-child(2) { background: var(--chain2); animation-delay: 0.3s; }
+  .chain-link:nth-child(3) { background: var(--chain3); animation-delay: 0.6s; }
+  .chain-link:nth-child(4) { background: var(--chain4); animation-delay: 0.9s; }
+  
+  @keyframes chainPulse {
+    0%, 100% { height: 60px; opacity: 1; }
+    50% { height: 40px; opacity: 0.6; }
+  }
+  
+  .logo {
+    font-size: clamp(3.5rem, 10vw, 6rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+  
+  .logo .four {
+    background: linear-gradient(135deg, var(--chain1), var(--chain2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .logo .chain {
+    background: linear-gradient(135deg, var(--chain3), var(--chain4));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .subtitle {
+    font-size: 0.9rem;
+    color: var(--dim);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    margin-bottom: 3rem;
+  }
+  
+  .terminal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    text-align: left;
+    margin-bottom: 2.5rem;
+    font-size: 0.85rem;
+    line-height: 1.8;
+  }
+  
+  .terminal .prompt { color: var(--chain3); }
+  .terminal .cmd { color: var(--text); }
+  .terminal .output { color: var(--dim); }
+  .terminal .highlight { color: var(--chain2); }
+  .terminal .cursor {
+    display: inline-block;
+    width: 8px;
+    height: 1.1em;
+    background: var(--chain4);
+    vertical-align: text-bottom;
+    animation: blink 1s step-end infinite;
+  }
+  
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+  
+  .cta {
+    display: inline-block;
+    padding: 0.8rem 2rem;
+    border: 1px solid var(--chain4);
+    color: var(--chain4);
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+  }
+  
+  .cta:hover {
+    background: var(--chain4);
+    color: var(--bg);
+  }
+  
+  .footer {
+    margin-top: 3rem;
+    font-size: 0.75rem;
+    color: var(--dim);
+    letter-spacing: 0.1em;
+  }
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+<div class="container">
+  <div class="chains">
+    <div class="chain-link"></div>
+    <div class="chain-link"></div>
+    <div class="chain-link"></div>
+    <div class="chain-link"></div>
+  </div>
+  
+  <div class="logo"><span class="four">4</span><span class="chain">CHAIN</span></div>
+  <div class="subtitle">Four links · Infinite possibilities</div>
+  
+  <div class="terminal">
+    <span class="prompt">$</span> <span class="cmd">4chain status</span><br>
+    <span class="output">Network: </span><span class="highlight">initializing</span><br>
+    <span class="output">Chains: </span><span class="highlight">4 / 4 linked</span><br>
+    <span class="output">Protocol: </span><span class="highlight">v0.1-alpha</span><br>
+    <span class="prompt">$</span> <span class="cursor"></span>
+  </div>
+  
+  <a href="mailto:danebennettwalter@gmail.com?subject=4Chain" class="cta">Connect →</a>
+  
+  <div class="footer">4chain.io</div>
+</div>
+</body>
+</html>
